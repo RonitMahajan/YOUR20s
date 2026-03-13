@@ -104,16 +104,16 @@ export const Navigation = () => {
         initial="top"
         animate={isScrolled ? (isBlogPage ? "scrolledBlog" : "scrolled") : "top"}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full h-14 md:h-16 pointer-events-auto flex items-center overflow-hidden relative"
+        className="w-full h-16 md:h-16 pointer-events-auto flex items-center overflow-hidden relative"
       >
         <div className="editorial-container w-full h-full flex items-center justify-between">
           <nav className="w-full flex items-center justify-between">
             <div className="flex items-center lg:flex-1">
               <Link to="/" className="relative flex items-center group">
-                <div className="flex items-baseline gap-0.5">
-                  <span className={`font-serif text-lg md:text-xl ${navColorClass} tracking-tight`}>your</span>
-                  <span className="font-serif text-2xl md:text-3xl text-denim-light italic tracking-tight px-1">20</span>
-                  <span className={`font-serif text-lg md:text-xl ${navColorClass} tracking-tight`}>s</span>
+                <div className="flex items-baseline">
+                  <span className={`font-serif text-xl md:text-xl ${navColorClass} tracking-tight`}>your</span>
+                  <span className="font-serif text-3xl md:text-3xl text-denim-light italic tracking-tight mx-0.5">20</span>
+                  <span className={`font-serif text-xl md:text-xl ${navColorClass} tracking-tight`}>s</span>
                 </div>
               </Link>
             </div>
@@ -145,7 +145,7 @@ export const Navigation = () => {
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-3 md:gap-6 lg:flex-1">
+            <div className="flex items-center justify-end gap-2 md:gap-6 lg:flex-1">
               {isArticlePage && !isHome && (
                 <Link
                   to="/blog"

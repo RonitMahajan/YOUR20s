@@ -129,10 +129,11 @@ const Collection = () => {
             </div>
 
             <div className="relative">
-              <h1 className="font-serif text-6xl md:text-8xl text-chocolate uppercase tracking-tighter mb-4">
-                Our<br />
-                <span className="italic opacity-30">Collection</span>
-              </h1>
+            <h1 className="hero-heading mb-8">
+              Our{" "}
+              <br />
+              <span className="italic opacity-30">Collection</span>
+            </h1>
 
               <div className="absolute top-0 right-0 hidden lg:block opacity-[0.05] pointer-events-none">
                 <span className="font-serif text-[25vw] leading-none italic select-none">20</span>

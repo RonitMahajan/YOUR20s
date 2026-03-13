@@ -41,9 +41,9 @@ export const Loader = () => {
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                 className="flex items-baseline gap-2"
               >
-                <span className="font-serif text-[10vw] md:text-[8vw] text-cream tracking-tight">your</span>
-                <span className="font-serif text-[25vw] md:text-[20vw] text-denim-light italic tracking-tight px-4">20</span>
-                <span className="font-serif text-[10vw] md:text-[8vw] text-cream tracking-tight">s</span>
+                <span className="font-serif text-[12vw] md:text-[8vw] text-cream tracking-tight">your</span>
+                <span className="font-serif text-[28vw] md:text-[20vw] text-denim-light italic tracking-tight px-4">20</span>
+                <span className="font-serif text-[12vw] md:text-[8vw] text-cream tracking-tight">s</span>
               </motion.div>
             </div>
 
@@ -53,7 +53,7 @@ export const Loader = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.4 }}
-                  className="text-cream/30 text-[9px] uppercase tracking-[0.4em] font-medium"
+                  className="text-cream/30 text-[11px] uppercase tracking-[0.4em] font-medium"
                 >
                   Building in silence
                 </motion.span>

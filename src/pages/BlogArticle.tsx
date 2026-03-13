@@ -366,7 +366,7 @@ const BlogArticle = () => {
                       {article.category}
                     </Badge>
                     <h1 className="font-serif leading-[0.85] tracking-tighter text-cream mix-blend-difference drop-shadow-2xl">
-                      <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-[10rem] xl:text-[12rem] mb-2">{article.title ? article.title.split(' ')[0] : ''}</span>
+                      <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-[10rem] xl:text-[12rem] mb-2">{article.title ? article.title.split(' ')[0] : ''}{" "}</span>
                       <span className="block lg:pl-40 italic text-outline text-4xl sm:text-5xl md:text-6xl lg:text-[8rem] xl:text-[10rem]">{article.title ? article.title.split(' ').slice(1).join(' ') : ''}</span>
                     </h1>
                   </motion.div>

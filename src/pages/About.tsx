@@ -24,7 +24,7 @@ const About = () => {
               Our Story
             </motion.p>
             <h1 className="hero-heading mb-8">
-              <span className="block">Built for the ones</span>
+              <span className="block">Built for the ones</span>{" "}
               <span className="block text-denim italic">who stay up late</span>
             </h1>
             <p className="body-editorial text-muted-foreground max-w-xl">

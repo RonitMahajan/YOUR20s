@@ -32,27 +32,27 @@ export const Footer = () => {
   return (
     <footer className="bg-chocolate text-cream border-t border-chocolate-light/10 relative overflow-hidden">
       <div className="editorial-container relative z-10">
-        <section className="py-6 md:py-16">
-          <div className="flex flex-col lg:flex-row justify-between items-start gap-8 lg:gap-8">
+        <section className="py-12 md:py-16">
+          <div className="flex flex-col lg:flex-row justify-between items-start gap-12 lg:gap-8">
             <div className="max-w-xs">
-              <Link to="/" className="inline-block mb-4 md:mb-6">
+              <Link to="/" className="inline-block mb-6">
                 <div className="flex items-baseline gap-0.5">
-                  <span className="font-serif text-lg md:text-xl text-cream tracking-tight">your</span>
-                  <span className="font-serif text-2xl md:text-3xl text-denim-light italic tracking-tight px-1">20</span>
-                  <span className="font-serif text-lg md:text-xl text-cream tracking-tight">s</span>
+                  <span className="font-serif text-xl text-cream tracking-tight">your</span>
+                  <span className="font-serif text-3xl text-denim-light italic tracking-tight px-1">20</span>
+                  <span className="font-serif text-xl text-cream tracking-tight">s</span>
                 </div>
               </Link>
-              <p className="text-xs text-cream/40 leading-relaxed uppercase tracking-wider mb-4 md:mb-6">
+              <p className="text-[10px] md:text-xs text-cream/40 leading-relaxed uppercase tracking-wider mb-8">
                 Celebrating the quiet ambition of the decade that shapes everything.
               </p>
-              <div className="flex items-center gap-4">
-                <SocialIcon href="https://instagram.com" icon={<Instagram size={16} />} />
-                <SocialIcon href="https://twitter.com" icon={<Twitter size={16} />} />
-                <SocialIcon href="mailto:hello@your20s.in" icon={<Mail size={16} />} />
+              <div className="flex items-center gap-6">
+                <SocialIcon href="https://instagram.com" icon={<Instagram size={18} />} />
+                <SocialIcon href="https://twitter.com" icon={<Twitter size={18} />} />
+                <SocialIcon href="mailto:info.your20s@gmail.com" icon={<Mail size={18} />} />
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-x-12 gap-y-6 md:gap-y-8">
+            <div className="grid grid-cols-2 gap-x-8 md:gap-x-20 gap-y-10">
               <div>
                 <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold text-denim-light mb-3 md:mb-4">Navigation</h4>
                 <ul className="space-y-2">
@@ -72,14 +72,6 @@ export const Footer = () => {
                     >
                       {cat.name}
                     </FooterLink>
-                  ))}
-                </ul>
-              </div>
-              <div className="col-span-2 md:col-span-1">
-                <h4 className="text-[10px] uppercase tracking-[0.2em] font-bold text-denim-light mb-3 md:mb-4">Concierge</h4>
-                <ul className="space-y-2">
-                  {footerLinks.support.map((link) => (
-                    <FooterLink key={link.href} to={link.href}>{link.label}</FooterLink>
                   ))}
                 </ul>
               </div>

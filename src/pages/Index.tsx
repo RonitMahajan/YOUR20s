@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ShoppingBag, ChevronRight, ChevronLeft, ArrowRight, Star, ArrowLeft } from 'lucide-react';
+import { useIsMobile } from "@/hooks/use-mobile";
 import { Layout } from '@/components/layout/Layout';
 import { products as staticProducts, journalPosts as seedJournalPosts } from '@/data/products';
 import heroImage from '@/assets/hero-main.jpg';
@@ -83,6 +84,8 @@ const Index = () => {
     return items.slice(0, 8);
   }, [products]);
 
+  const isMobile = useIsMobile();
+  const [activeCategory, setActiveCategory] = useState<string>("All");
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: 'start',
     containScroll: 'trimSnaps',
@@ -117,20 +120,20 @@ const Index = () => {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="max-w-3xl"
           >
-            <p className="caption-text text-cream/60 mb-6 flex items-center gap-4">
+            <p className="caption-text text-cream/60 mb-2 flex items-center gap-4">
               <span className="w-12 h-[1px] bg-cream/20" />
               Est. 2026 — New Your20s
             </p>
-            <h1 className="font-serif text-4xl md:text-8xl lg:text-9xl text-cream leading-[0.9] mb-8 md:mb-12 tracking-tight">
+            <h1 className="font-serif text-5xl md:text-8xl lg:text-9xl text-cream leading-[0.9] mb-4 md:mb-16 tracking-tight">
               Quiet <br />
-              <span className="italic pl-8 md:pl-24">Ambition</span>
+              <span className="italic pl-4 md:pl-24">Ambition</span>
             </h1>
-            <div className="flex flex-col sm:flex-row gap-8 items-start sm:items-center">
-              <Link to="/collection" className="group flex items-center gap-4 bg-cream text-charcoal px-10 py-5 rounded-full font-bold uppercase tracking-widest text-[10px] hover:bg-denim-light hover:text-white transition-all duration-500 shadow-2xl">
+            <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+              <Link to="/collection" className="group flex items-center gap-4 bg-cream text-charcoal px-8 py-4 sm:px-10 sm:py-5 rounded-full font-bold uppercase tracking-widest text-[9px] sm:text-[10px] hover:bg-denim-light hover:text-white transition-all duration-500 shadow-2xl">
                 Explore Collection
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </Link>
-              <p className="body-editorial text-cream/40 max-w-xs leading-relaxed">
+              <p className="body-editorial text-cream/40 max-w-xs leading-relaxed text-xs sm:text-sm">
                 A curated uniform for the space between midnight and dawn.
               </p>
             </div>
@@ -154,25 +157,26 @@ const Index = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-12 md:mb-20">
             <div className="max-w-xl">
               <p className="caption-text text-denim-light mb-4">The Collection</p>
-              <h2 className="font-serif text-4xl md:text-7xl text-chocolate leading-tight">
-                Featured <span className="md:hidden">Essentials</span>
+              <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-chocolate leading-tight mb-8">
+                Featured{" "}
+                <span className="md:hidden">Essentials</span>
                 <br className="hidden md:block" />
                 <span className="hidden md:block">Essentials</span>
               </h2>
             </div>
-            <div className="flex gap-4 self-end md:self-auto">
+            <div className="flex gap-4 md:self-auto">
               <button
                 onClick={scrollPrev}
-                className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-chocolate/5 flex items-center justify-center text-chocolate hover:bg-chocolate hover:text-cream transition-all duration-500"
+                className="w-10 h-10 md:w-16 md:h-16 rounded-full border border-chocolate/5 flex items-center justify-center text-chocolate hover:bg-chocolate hover:text-cream transition-all duration-500"
               >
-                <ChevronLeft size={20} className="md:hidden" />
+                <ChevronLeft size={18} className="md:hidden" />
                 <ChevronLeft size={24} className="hidden md:block" />
               </button>
               <button
                 onClick={scrollNext}
-                className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-chocolate/5 flex items-center justify-center text-chocolate hover:bg-chocolate hover:text-cream transition-all duration-500"
+                className="w-10 h-10 md:w-16 md:h-16 rounded-full border border-chocolate/5 flex items-center justify-center text-chocolate hover:bg-chocolate hover:text-cream transition-all duration-500"
               >
-                <ChevronRight size={20} className="md:hidden" />
+                <ChevronRight size={18} className="md:hidden" />
                 <ChevronRight size={24} className="hidden md:block" />
               </button>
             </div>
@@ -218,7 +222,7 @@ const Index = () => {
 
       <section className="section-spacing bg-white">
         <div className="editorial-container">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 md:mb-32 gap-8 px-4 md:px-0">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-24 gap-8 px-4 md:px-0">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3 mb-6">
                 <div className="h-px w-12 bg-denim-light/30"></div>
@@ -232,20 +236,21 @@ const Index = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-20">
+
+          <div className="grid grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-12 lg:gap-20">
             {featuredBlogs.map((post: any, idx) => (
               <motion.article
                 key={post.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: idx % 2 === 0 ? 0 : 60 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: idx * 0.15 }}
-                className={`group cursor-pointer relative ${idx === 1 ? 'lg:mt-32' : ''}`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: idx * 0.1 }}
+                className={`group cursor-pointer relative ${idx === 1 ? 'mt-4 md:mt-0 lg:mt-32' : ''}`}
               >
                 <Link to={`/blog/${post.id}`} className="block">
-                  <div className="relative mb-10 overflow-hidden rounded-[2px] shadow-2xl shadow-chocolate/5 bg-chocolate/5">
-                    <div className="absolute top-6 left-6 z-20 mix-blend-difference pointer-events-none">
-                      <span className="font-serif italic text-4xl text-cream/40 opacity-0 group-hover:opacity-100 transition-all duration-700 translate-y-4 group-hover:translate-y-0 inline-block">0{idx + 1}</span>
+                  <div className="relative mb-4 md:mb-10 overflow-hidden rounded-[2px] shadow-2xl shadow-chocolate/5 bg-chocolate/5">
+                    <div className="absolute top-2 left-2 md:top-6 md:left-6 z-20 mix-blend-difference pointer-events-none">
+                      <span className="font-serif italic text-xl md:text-4xl text-cream/40 opacity-0 group-hover:opacity-100 transition-all duration-700 translate-y-2 group-hover:translate-y-0 inline-block">0{idx + 1}</span>
                     </div>
 
                     <div className="aspect-[3/4] overflow-hidden">
@@ -259,21 +264,20 @@ const Index = () => {
                     <div className="absolute inset-0 bg-chocolate/20 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
                   </div>
 
-                  <div className="space-y-6 relative">
-                    <div className="flex items-center gap-3">
-                      <span className="text-[9px] uppercase tracking-[0.4em] font-black text-denim-light">{post.category}</span>
+                  <div className="space-y-2 md:space-y-6 relative">
+                    <div className="flex items-center gap-1 md:gap-3">
+                      <span className="text-[6px] md:text-[9px] uppercase tracking-[0.2em] md:tracking-[0.4em] font-black text-denim-light shrink-0">{post.category}</span>
                       <div className="h-px flex-1 bg-chocolate/5 transition-all duration-700 group-hover:bg-denim-light/30"></div>
-                      <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-chocolate/20">{idx === 0 ? 'Featured' : `Story 0${idx + 1}`}</span>
                     </div>
 
-                    <h3 className="font-serif text-3xl md:text-4xl text-chocolate leading-[1.1] group-hover:text-denim transition-all duration-500 max-w-[90%]">
+                    <h3 className="font-serif text-sm md:text-4xl text-chocolate leading-tight group-hover:text-denim transition-all duration-500 line-clamp-2 md:line-clamp-none">
                       {post.title}
                     </h3>
-                    <p className="text-sm md:text-base font-serif italic text-chocolate/50 line-clamp-2 leading-relaxed opacity-0 group-hover:opacity-100 transition-all duration-700 translate-y-2 group-hover:translate-y-0">
+                    <p className="hidden md:block text-sm md:text-base font-serif italic text-chocolate/50 line-clamp-2 leading-relaxed opacity-0 group-hover:opacity-100 transition-all duration-700 translate-y-2 group-hover:translate-y-0">
                       {post.excerpt}
                     </p>
 
-                    <div className="flex items-center gap-2 pt-4 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100">
+                    <div className="hidden md:flex items-center gap-2 pt-4 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100">
                       <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-denim">Read Perspective</span>
                       <ChevronRight size={12} className="text-denim" />
                     </div>

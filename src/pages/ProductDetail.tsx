@@ -147,10 +147,10 @@ const ProductDetail = () => {
                     <span className="h-[1px] w-8 bg-denim-light/30"></span>
                     {mergedProduct.category}
                   </p>
-                  <h1 className="font-serif text-5xl md:text-7xl text-chocolate leading-none uppercase tracking-tighter mb-6 relative">
-                    {mergedProduct.name}
-                    <span className="absolute -right-8 -top-4 font-serif italic text-2xl text-chocolate/10 opacity-50">Piece</span>
-                  </h1>
+                  <h1 className="font-serif text-5xl md:text-8xl lg:text-[10rem] text-chocolate uppercase tracking-tighter mb-4 leading-none">
+                  {mergedProduct.name}{" "}
+                  <span className="block italic opacity-20 text-4xl md:text-6xl mt-2 tracking-normal lowercase">Piece</span>
+                </h1>
                   {mergedProduct.sale_price && mergedProduct.sale_price < mergedProduct.price ? (
                     <div className="space-y-1">
                       <div className="flex items-center gap-4">

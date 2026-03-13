@@ -121,8 +121,9 @@ const Cart = () => {
             <div className="mb-12 opacity-10">
               <ShoppingBag size={120} strokeWidth={0.5} className="mx-auto text-chocolate border border-chocolate rounded-full p-8" />
             </div>
-            <h1 className="font-serif text-6xl md:text-9xl text-chocolate uppercase tracking-tighter mb-8 leading-[0.8]">
-              Your Cart<br />
+            <h1 className="hero-heading mb-8">
+              Your Cart{" "}
+              <br />
               <span className="italic opacity-30 lowercase">is empty</span>
             </h1>
             <p className="body-editorial text-chocolate/50 mb-12 max-w-md mx-auto">
